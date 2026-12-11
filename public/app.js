@@ -207,8 +207,8 @@ async function narrate(lines, host, onLine) {
     if (id !== narrating) return false;
     if (host) {
       host.insertAdjacentHTML("beforeend", `<div class="line them orion-line"><span class="n">${l.who || "ORIÓN"}</span>${esc(l.text)}</div>`);
-      while (host.children.length > 3) host.firstElementChild.remove();
-      host.lastElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      host.classList.add("log");
+      host.scrollTo({ top: host.scrollHeight, behavior: "smooth" });
     }
     onLine && onLine(l);
     spotlight(l.hl);
@@ -233,7 +233,9 @@ function spotlight(sel) {
 }
 function skipNarration(lines, host) {
   narrating++; orion.stop(); spotlight(null);
-  if (host) host.innerHTML = lines.slice(-1).map(l => `<div class="line them orion-line"><span class="n">${l.who || "ORIÓN"}</span>${esc(l.text)}</div>`).join("");
+  if (host) host.classList.add("log");
+  if (host) host.innerHTML = lines.map(l => `<div class="line them orion-line"><span class="n">${l.who || "ORIÓN"}</span>${esc(l.text)}</div>`).join("");
+  if (host) host.scrollTop = host.scrollHeight;
 }
 function stepSplash() {
   setStep(0); labels("NEXA · BIENVENIDA", "LUNES · 07:00"); $("#clock").textContent = "--:--:--";

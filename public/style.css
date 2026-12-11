@@ -256,7 +256,7 @@ textarea:focus{outline:2px solid rgba(117,229,226,.5)}
 @keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 @keyframes pulse{50%{box-shadow:0 0 18px rgba(255,140,158,.35)}}
 
-@media (max-width:1180px){.layout{grid-template-columns:260px 1fr}.right{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.journey span{display:none}}
+@media (max-width:1180px){.layout{grid-template-columns:260px 1fr}.right{grid-column:1/-1;grid-template-columns:repeat(2,1fr)}.journey span{display:none}}
 @media (max-width:780px){.shell{padding:12px 12px 24px}.brand-sub{display:none}.brand-name{letter-spacing:.1em;font-size:14px}.topbar{flex-wrap:wrap}.layout{grid-template-columns:1fr}.right{display:contents}.orion-panel{order:0;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}.orion-panel .orion-stage{height:96px}.orion-panel .orion-bubble{margin-top:0}.orion-panel .orion-foot{display:none}.orion-panel .bot{width:84px;height:84px}.stage{order:1;min-height:0}.store{order:2}.side{order:3}.notebook{order:4}.journey{grid-template-columns:repeat(8,1fr);gap:3px}.step{padding:6px 4px;justify-content:center}.people{grid-template-columns:1fr 1fr}.lenses{grid-template-columns:repeat(3,1fr)}.ending-grid{grid-template-columns:1fr}.feed{width:calc(100% - 24px);right:12px;top:auto;bottom:70px}#story{padding:18px 16px}.orion-stage{height:120px}.pill-btn{padding:0 9px;font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .orion-line{border-left:2px solid var(--cyan)!important;background:linear-gradient(90deg,rgba(117,229,226,.08),rgba(255,255,255,.03))!important;max-width:100%!important}
@@ -266,3 +266,28 @@ textarea:focus{outline:2px solid rgba(117,229,226,.5)}
 body.touring .panel,body.touring .journey,body.touring .top-right{transition:filter .4s}
 body.touring .layout .panel:not(:has(.spot)):not(.spot):not(.stage):not(.orion-panel){filter:brightness(.55) saturate(.7)}
 @keyframes spotPulse{0%,100%{box-shadow:0 0 0 6px rgba(117,229,226,.12),0 0 30px rgba(117,229,226,.35)}50%{box-shadow:0 0 0 10px rgba(117,229,226,.2),0 0 55px rgba(117,229,226,.6)}}
+
+/* Libreta horizontal a todo el ancho, debajo de las tres columnas */
+.layout>.notebook{grid-column:1/-1}
+.notebook .nb-cols{grid-template-columns:repeat(3,1fr);gap:22px}
+.notebook .allies-h{margin-top:2px!important}
+/* Relato de ORIÓN: caja con barra de desplazamiento en vez de crecer hacia abajo */
+.log{max-height:min(46vh,380px);overflow-y:auto;padding-right:8px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(117,229,226,.45) transparent}
+.log::-webkit-scrollbar{width:8px}
+.log::-webkit-scrollbar-thumb{background:rgba(117,229,226,.35);border-radius:8px}
+@media (max-width:780px){.notebook .nb-cols{grid-template-columns:1fr 1fr}.log{max-height:52vh}}
+@media (min-width:781px){
+  .layout>.notebook{padding:12px 18px}
+  .layout>.notebook .sec-head{margin-bottom:6px}
+  .layout>.notebook ul{display:flex;flex-wrap:wrap;gap:2px 20px;padding-left:16px}
+  .layout>.notebook li{margin-right:6px}
+}
+/* PC: columnas más compactas para que la libreta quede a la vista */
+@media (min-width:1181px){
+  .stage{min-height:0}
+  .orion-stage{height:118px}
+  .orion-foot{display:none}
+  .teseo-wrap{height:168px}
+  .item{padding:7px 10px}
+  .log{max-height:min(36vh,340px)}
+}
