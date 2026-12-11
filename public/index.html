@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="72 horas: actualización pendiente. Juego de decisiones del Grupo 10, Cátedra Manuel Ancízar 2026-II (UNAL).">
+  <title>72 horas: actualización pendiente</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='12' width='48' height='40' rx='12' fill='%2375e5e2'/%3E%3Crect x='20' y='26' width='6' height='10' rx='3' fill='%23070b16'/%3E%3Crect x='38' y='26' width='6' height='10' rx='3' fill='%23070b16'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <div><div class="brand-name">NEXA SERVICIOS</div><div class="brand-sub">PROGRAMA CONTINUIDAD · «NADIE SE QUEDA ATRÁS»</div></div>
+      </div>
+      <div class="top-right">
+        <button class="pill-btn" id="help-btn" type="button" title="Cómo jugar">? Cómo jugar</button>
+        <button class="pill-btn" id="sound-btn" type="button" title="Sonido">♪ Sonido</button>
+        <button class="pill-btn" id="voice-btn" type="button" title="Voz de ORIÓN">◖ Voz</button>
+        <div class="clock-pill" title="Tiempo restante para instalar Ecuánime 5.0"><span class="top-icon">◷</span><span id="clock">--:--:--</span></div>
+      </div>
+    </header>
+
+    <nav class="journey" aria-label="Progreso">
+      <div class="step" data-step="0"><b>0</b><span>Entrada</span></div>
+      <div class="step" data-step="1"><b>1</b><span>Día 1</span></div>
+      <div class="step" data-step="2"><b>2</b><span>Notificación</span></div>
+      <div class="step" data-step="3"><b>3</b><span>72 horas</span></div>
+      <div class="step" data-step="4"><b>4</b><span>Decisión</span></div>
+      <div class="step" data-step="5"><b>5</b><span>Consecuencias</span></div>
+      <div class="step" data-step="6"><b>6</b><span>Lentes</span></div>
+      <div class="step" data-step="7"><b>7</b><span>Espejo</span></div>
+    </nav>
+
+    <main class="layout">
+      <aside class="panel side" aria-label="Estado de Lucía">
+        <div class="card-id" id="card-id">
+          <div class="card-photo" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a48bff"/><stop offset="1" stop-color="#75e5e2"/></linearGradient></defs><circle cx="32" cy="24" r="12" fill="none" stroke="url(#lg)" stroke-width="2.4"/><path d="M12 56c2-11 10-17 20-17s18 6 20 17" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/><path d="M21 22c2-8 9-11 15-9 5 2 8 6 8 11" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-info">
+            <div class="card-name">Lucía Rangel · 46</div>
+            <div class="card-role">Analista sénior de reclamaciones · 18 años en Nexa</div>
+            <div class="card-quote">«Yo no soy lenta. Es que la gente que llama no es un número.»</div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span>Medidor de identidad</span><span class="tag" id="own-count">7 / 8 propias</span></div>
+        <div class="teseo-wrap">
+          <canvas id="teseo" aria-label="Corazón de Lucía en 8 piezas"></canvas>
+          <div class="teseo-caption">Barco de Teseo: si cambian todas las piezas, ¿sigue siendo ella?</div>
+        </div>
+        <div class="pieces" id="pieces"></div>
+
+        <div id="metrics">
+        <div class="sec-head mt"><span>Lo que se negocia</span><span class="tag">AHORA</span></div>
+        <div class="meter-row"><span>⌂ Estabilidad <small>salario · diálisis · vivienda</small></span><b id="stab-n">60</b></div>
+        <div class="meter"><i id="stab-m" class="m-stab"></i></div>
+        <div class="meter-row"><span>✦ Ánimo</span><b id="mood-n">55</b></div>
+        <div class="meter"><i id="mood-m" class="m-mood"></i></div>
+        <div class="hidden-load" id="load-card">
+          <div class="meter-row"><span>⌁ Carga acumulada</span><b id="load-n">oculta</b></div>
+          <div class="meter blur"><i id="load-m" class="m-load"></i></div>
+          <small id="load-hint">Nexa no la muestra. Se revela con la lente Mecánica.</small>
+        </div>
+        </div>
+      </aside>
+
+      <section class="panel stage" aria-label="Historia">
+        <div class="stage-top"><span class="case" id="case-label">NEXA · BIENVENIDA</span><span class="chip" id="time-label">LUNES · 07:00</span></div>
+        <div id="story" aria-live="polite"></div>
+      </section>
+
+      <aside class="right">
+        <section class="panel orion-panel" aria-label="ORIÓN">
+          <div class="orion-stage">
+            <div id="orion-bot" class="bot idle" aria-hidden="true"></div>
+          </div>
+          <div class="orion-bubble"><div class="orion-who">ORIÓN <span>· asistente de acompañamiento</span></div><div id="orion-text"></div></div>
+          <div class="orion-foot">En la versión con robot, Reachy Mini dice estas líneas. Aquí ORIÓN habla desde la pantalla.</div>
+        </section>
+
+        <section class="panel store" id="store" aria-label="Tienda de la felicidad">
+          <div class="sec-head"><span>Tienda de la felicidad</span><span class="wallet">◈ <b id="wallet">0</b></span></div>
+          <div class="shifts" id="shifts">
+            <div class="shifts-top"><span>Turnos extra para cubrir tus compras</span><b id="shift-n">0</b></div>
+            <div class="shift-dots" id="shift-dots"></div>
+            <small>1 turno extra = 4 ◈ · cada turno suma carga y quita tiempo con tu familia</small>
+          </div>
+          <div class="store-items" id="store-items"></div>
+          <div class="store-lock" id="store-lock">La tienda abre cuando cobras.</div>
+        </section>
+
+        <section class="panel notebook" aria-label="Libreta de Lucía">
+          <div class="sec-head"><span>Libreta de Lucía</span><span class="tag" id="talks-left"></span></div>
+          <div class="nb-cols">
+            <div><h4>Lo que sé</h4><ul id="nb-know"><li class="muted">Todavía nada.</li></ul></div>
+            <div><h4>Lo que no sé</h4><ul id="nb-unknown"></ul></div>
+          </div>
+          <h4 class="allies-h">Aliados</h4><div id="nb-allies" class="allies"><span class="muted">Ninguno aún.</span></div>
+        </section>
+      </aside>
+    </main>
+    <footer class="footer"><span>Grupo 10 · Cátedra Manuel Ancízar 2026-II · Más que humanos: IA, salud y posthumanismo · UNAL</span><button class="link" id="credits-btn" type="button">Créditos, fuentes y uso de IA</button></footer>
+  </div>
+
+  <div class="feed" id="feed" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" hidden><div class="modal-box"><button class="modal-x" id="modal-x" type="button" aria-label="Cerrar">×</button><div id="modal-body"></div></div></div>
+  <div class="flash" id="flash"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
